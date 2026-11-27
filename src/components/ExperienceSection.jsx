@@ -1,148 +1,99 @@
-import { Card, Grid, Tag, Timeline, Typography, theme } from 'antd'
-import { ExperimentOutlined, RocketOutlined } from '@ant-design/icons'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useSpring } from 'framer-motion'
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-
-const { Title, Paragraph, Text } = Typography
-
-function ExperienceTags({ tags = [], token }) {
-  if (!Array.isArray(tags) || tags.length === 0) return null
-
-  return (
-    <div className="flex flex-wrap" style={{ marginTop: 12 }}>
-      {tags.map((tag) => {
-        if (!tag?.label) return null
-
-        if (tag.color) {
-          return (
-            <Tag key={tag.label} color={tag.color} style={{ marginBottom: 8 }}>
-              {tag.label}
-            </Tag>
-          )
-        }
-
-        return (
-          <Tag
-            key={tag.label}
-            bordered
-            style={{
-              backgroundColor: token.colorBgLayout,
-              borderColor: token.colorBorder,
-              color: token.colorText,
-              fontWeight: 500,
-              marginBottom: 8,
-            }}
-          >
-            {tag.label}
-          </Tag>
-        )
-      })}
-    </div>
-  )
-}
-
-function ExperienceCard({ item, token }) {
-  return (
-    <Card
-      variant="outlined"
-      hoverable
-      className="glass-card"
-      style={{
-        borderRadius: 16,
-      }}
-      styles={{
-        body: { padding: 16 },
-      }}
-    >
-      <div className="flex flex-col gap-2">
-        <Text style={{ fontWeight: 700, color: token.colorPrimary }}>{item.role}</Text>
-        <Text style={{ color: token.colorTextSecondary }}>{item.company}</Text>
-        <Text style={{ color: token.colorTextSecondary }}>{item.date}</Text>
-
-        <Paragraph style={{ margin: 0, marginTop: 6, color: token.colorText }}>
-          {item.description}
-        </Paragraph>
-
-        {Array.isArray(item.bullets) && item.bullets.length > 0 && (
-          <ul style={{ margin: 0, paddingLeft: 18, color: token.colorTextSecondary }}>
-            {item.bullets.map((b) => (
-              <li key={b} style={{ marginBottom: 6 }}>
-                {b}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <ExperienceTags tags={item.tags} token={token} />
-      </div>
-    </Card>
-  )
-}
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
 
 export default function ExperienceSection() {
   const { t } = useTranslation()
-  const { token } = theme.useToken()
-  const { useBreakpoint } = Grid
-  const screens = useBreakpoint()
-  const isMobile = !screens.md
-
   const items = t('experience.items', { returnObjects: true })
+  const list = Array.isArray(items) ? items : []
 
-  const timelineItems = Array.isArray(items)
-    ? items.map((item, idx) => {
-        const fromX = isMobile ? -50 : idx % 2 === 0 ? -50 : 50
-        const dotIcon = idx === 0 ? <RocketOutlined /> : <ExperimentOutlined />
-
-        const dot = (
-          <span
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 999,
-              display: 'grid',
-              placeItems: 'center',
-              background: token.colorBgContainer,
-              border: `1px solid ${token.colorBorder}`,
-              color: token.colorPrimary,
-              boxShadow: '0 10px 30px rgba(0,0,0,0.10)',
-            }}
-          >
-            {dotIcon}
-          </span>
-        )
-
-        return {
-          label: isMobile ? undefined : item.date,
-          dot,
-          children: (
-            <motion.div
-              initial={{ opacity: 0, x: fromX, y: 10 }}
-              whileInView={{ opacity: 1, x: 0, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: idx * 0.08 }}
-            >
-              <ExperienceCard item={item} token={token} />
-            </motion.div>
-          ),
-        }
-      })
-    : []
+  const trackRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 75%', 'end 60%'] })
+  const draw = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
   return (
-    <section id="experience" className="max-w-6xl mx-auto px-4 py-10 scroll-mt-24">
-      <div style={{ marginBottom: 16 }}>
-        <div className="flex items-center gap-3">
-          <RocketOutlined style={{ fontSize: 22, color: token.colorTextSecondary }} />
-          <Title level={2} style={{ margin: 0, color: token.colorTextHeading }}>
-            {t('sections.experience')}
-          </Title>
-        </div>
-        <Paragraph style={{ margin: '8px 0 0', color: token.colorTextSecondary, maxWidth: 860 }}>
-          {t('experience.subtitle')}
-        </Paragraph>
-      </div>
+    <section id="experience" className="border-y border-deep/10 bg-paper/60 py-16 md:py-32 dark:border-cream/10 dark:bg-coal/40">
+      <div className="container-x">
+        <SectionHeading
+          index="02"
+          eyebrow={t('experience.eyebrow')}
+          title={t('experience.title')}
+          subtitle={t('experience.subtitle')}
+        />
 
-      <Timeline className="experience-timeline" mode={isMobile ? 'left' : 'alternate'} items={timelineItems} />
+        <ol ref={trackRef} className="relative ml-2 md:ml-0">
+          {/* Línea base + línea que se dibuja con el scroll */}
+          <span aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-px bg-deep/10 md:left-[200px] dark:bg-cream/10" />
+          <motion.span
+            aria-hidden="true"
+            className="absolute bottom-2 left-0 top-2 w-px origin-top bg-deep md:left-[200px] dark:bg-taupe"
+            style={{ scaleY: draw }}
+          />
+
+          {list.map((item, idx) => (
+            <li key={`${item.company}-${idx}`} className="relative pb-10 pl-7 md:pb-14 last:pb-0 md:grid md:grid-cols-[200px_1fr] md:pl-0">
+              {/* Punto */}
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-1.5 grid h-4 w-4 -translate-x-1/2 place-items-center rounded-full border-2 border-deep bg-cream md:left-[200px] dark:border-taupe dark:bg-night"
+              >
+                {item.current && <span className="h-1.5 w-1.5 animate-ping rounded-full bg-deep dark:bg-taupe" />}
+              </span>
+
+              <Reveal className="mb-3 md:mb-0 md:pr-10 md:text-right">
+                <p className="font-mono text-xs font-medium uppercase tracking-wider text-deep/60 dark:text-cream/55">
+                  {item.date}
+                </p>
+                {item.current && (
+                  <span className="mt-2 inline-block rounded-full bg-deep px-2.5 py-0.5 text-[11px] font-semibold text-cream dark:bg-taupe dark:text-night">
+                    {t('experience.now')}
+                  </span>
+                )}
+              </Reveal>
+
+              <Reveal delay={0.08} className="md:pl-10">
+                <h3 className="text-xl font-bold tracking-tight text-deep md:text-2xl dark:text-cream">{item.role}</h3>
+                <p className="mt-1 text-sm font-medium text-deep/70 dark:text-cream/65">
+                  {item.company}
+                  <span className="text-deep/40 dark:text-cream/35"> · {item.place}</span>
+                </p>
+                <p className="mt-4 max-w-2xl leading-relaxed text-deep/75 dark:text-cream/70">{item.description}</p>
+
+                {Array.isArray(item.bullets) && item.bullets.length > 0 && (
+                  <ul className="mt-4 max-w-2xl space-y-3">
+                    {item.bullets.map((b) => {
+                      const [head, ...tail] = b.split(':')
+                      return (
+                        <li key={b} className="relative pl-5 text-sm leading-relaxed text-deep/70 dark:text-cream/65">
+                          <span aria-hidden="true" className="absolute left-0 top-[0.6em] h-1 w-2.5 rounded-full bg-deep/30 dark:bg-taupe/50" />
+                          {tail.length ? (
+                            <>
+                              <strong className="font-semibold text-deep dark:text-cream">{head}:</strong>
+                              {tail.join(':')}
+                            </>
+                          ) : (
+                            b
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {(item.tags || []).map((tag) => (
+                    <li key={tag} className="chip">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

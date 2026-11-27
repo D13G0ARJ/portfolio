@@ -1,35 +1,30 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'theme'
 
 function getInitialTheme() {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
-
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)')?.matches
-  return prefersDark ? 'dark' : 'light'
+  const fromDom = document.documentElement.dataset.theme
+  if (fromDom === 'light' || fromDom === 'dark') return fromDom
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
+  } catch {
+    // ignore
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light'
 }
 
 export function useTheme() {
   const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
-
-  useEffect(() => {
     document.documentElement.dataset.theme = theme
-  }, [theme])
-
-  const api = useMemo(() => {
-    const isDark = theme === 'dark'
-    return {
-      theme,
-      isDark,
-      setTheme,
-      toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
+    try {
+      localStorage.setItem(STORAGE_KEY, theme)
+    } catch {
+      // ignore
     }
   }, [theme])
 
-  return api
+  return { theme, isDark: theme === 'dark', setTheme }
 }

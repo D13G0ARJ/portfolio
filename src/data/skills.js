@@ -1,35 +1,62 @@
+// `core: true` marca el núcleo de trabajo (se muestra resaltado).
 export const skillsCategories = [
   {
     key: 'languages',
-    items: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Java'],
+    items: [
+      { name: 'PHP', core: true },
+      { name: 'JavaScript', core: true },
+      { name: 'TypeScript', core: true },
+      { name: 'Python' },
+      { name: 'Java' },
+    ],
   },
   {
     key: 'frameworks',
     items: [
-      'Angular',
-      'React',
-      'Vue.js',
-      'Laravel (Experto)',
-      'Flask',
-      'Express.js',
-      'FastAPI',
-      'Spring',
+      { name: 'Laravel', core: true },
+      { name: 'Angular', core: true },
+      { name: 'React', core: true },
+      { name: 'Vue.js' },
+      { name: 'Express.js' },
+      { name: 'Flask' },
+      { name: 'FastAPI' },
+      { name: 'Spring' },
     ],
   },
   {
     key: 'web',
-    items: ['HTML5', 'CSS3', 'Bootstrap', 'TailwindCSS', 'WordPress'],
+    items: [
+      { name: 'TailwindCSS', core: true },
+      { name: 'HTML5' },
+      { name: 'CSS3' },
+      { name: 'Bootstrap' },
+      { name: 'WordPress' },
+    ],
   },
   {
     key: 'dbDevops',
-    items: ['MySQL', 'MariaDB', 'Docker', 'Jira'],
+    items: [
+      { name: 'MySQL', core: true },
+      { name: 'Docker', core: true },
+      { name: 'Git', core: true },
+      { name: 'MariaDB' },
+      { name: 'Linux' },
+      { name: 'Plesk' },
+      { name: 'GitHub' },
+      { name: 'Jira' },
+    ],
   },
   {
     key: 'data',
-    items: ['Power BI', 'Matplotlib', 'NumPy', 'Pandas', 'Plotly', 'Scikit-learn'],
-  },
-  {
-    key: 'versioning',
-    items: ['Git', 'GitHub'],
+    items: [
+      { name: 'Pandas' },
+      { name: 'NumPy' },
+      { name: 'Scikit-learn' },
+      { name: 'Matplotlib' },
+      { name: 'Plotly' },
+      { name: 'Power BI' },
+    ],
   },
 ]
+
+export const techCount = skillsCategories.reduce((sum, c) => sum + c.items.length, 0)

@@ -1,403 +1,258 @@
 import { useMemo } from 'react'
-import { Alert, Button, Card, Col, Divider, Row, Skeleton, Space, Tag, Typography, theme } from 'antd'
-import { CodeOutlined } from '@ant-design/icons'
-import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { FiArrowUpRight, FiExternalLink, FiGithub, FiStar } from 'react-icons/fi'
+import { featuredProjects, forcedRepoNames, repoOverrides } from '../data/projects'
 import { useGitHubProjects } from '../hooks/useGitHubProjects'
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
+import TiltCard from './ui/TiltCard'
 
-const { Title, Paragraph, Text } = Typography
+const USERNAME = 'D13G0ARJ'
 
-const mainProjects = [
-  {
-    id: 'main-nexus',
-    name: 'Nexus WMS - Enterprise Resource Planning',
-    title: {
-      es: 'Nexus WMS - Enterprise Resource Planning',
-      en: 'Nexus WMS - Enterprise Resource Planning',
-    },
-    description: {
-      es: 'Sistema de Gestión de Almacenes (WMS) multi-sucursal de nivel empresarial. Diseñé una arquitectura híbrida avanzada: 1) Core Transaccional (Laravel 11): gestiona movimientos de inventario atómicos, trazabilidad completa y control de acceso granular. 2) Inteligencia de Datos (Python): microservicio Flask para predicción de demanda. 3) Alto Rendimiento: Jobs y Colas con Redis orquestados en Docker.',
-      en: 'Enterprise-grade Multi-branch Warehouse Management System (WMS). Designed an advanced hybrid architecture: 1) Transactional Core (Laravel 11): manages atomic inventory movements, full traceability, and granular access control. 2) Data Intelligence (Python): Flask microservice for demand forecasting. 3) High Performance: Redis Jobs and Queues orchestrated within Docker containers.',
-    },
-    html_url: 'https://github.com/D13G0ARJ/nexus-wms',
-    homepage: null,
-    topics: ['Laravel 11', 'Livewire 3', 'Python Microservice', 'Redis/Queues', 'Docker'],
-  },
-  {
-    id: 'main-academic',
-    name: 'Sistema de Gestión Académica',
-    title: {
-      es: 'Sistema de Gestión Académica',
-      en: 'Academic Management System',
-    },
-    description: {
-      es: 'Plataforma integral para la administración de recursos universitarios. Diseñé una arquitectura escalable que gestiona relaciones complejas (Docentes-Aulas-Horarios) e implementa algoritmos de validación para prevenir conflictos. Incluye auditoría y seguridad basada en roles.',
-      en: 'Comprehensive platform for university resource administration. Designed a scalable architecture managing complex relationships (Teachers-Classrooms-Schedules) and implementing validation algorithms to prevent assignment conflicts in real-time. Includes auditing modules and role-based security.',
-    },
-    html_url: 'https://github.com/D13G0ARJ/horario-universidad-',
-    homepage: '',
-    topics: ['Laravel 10', 'MySQL', 'Arquitectura MVC', 'AdminLTE'],
-  },
-  {
-    id: 'main-ingechat',
-    name: 'IngeChat 360° - Asistente Inteligente',
-    title: {
-      es: 'IngeChat 360° - Asistente Inteligente',
-      en: 'IngeChat 360° - Intelligent Assistant',
-    },
-    description: {
-      es: 'Aplicación de escritorio moderna para orientación estudiantil. Implementa lógica híbrida de NLP: prioriza base de conocimientos local (JSON) para respuestas inmediatas y conecta con API de Google Gemini para consultas complejas, optimizando latencia.',
-      en: 'Modern desktop application for student guidance. Implements hybrid NLP logic: prioritizes a local knowledge base (JSON) for immediate responses and connects with Google Gemini API for complex queries, optimizing token consumption and latency.',
-    },
-    html_url: 'https://github.com/D13G0ARJ/IngeChatBot360',
-    homepage: '',
-    topics: ['Python', 'Google Gemini AI', 'CustomTkinter', 'RAG Logic'],
-  },
-]
-
-function resolveI18nText(value, lang) {
-  if (value && typeof value === 'object') {
-    if ('es' in value || 'en' in value) {
-      return value?.[lang] ?? value?.es ?? value?.en ?? ''
-    }
-  }
+function pick(value, lang) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value[lang] ?? value.es ?? value.en ?? ''
   return value ?? ''
-}
-function normalizeTopics(topics) {
-  if (!Array.isArray(topics)) return []
-  return topics.filter(Boolean).slice(0, 8)
 }
 
 function formatRepoTitle(name) {
-  const raw = String(name || '')
-  const spaced = raw.replace(/[-_]+/g, ' ').trim()
-  if (!spaced) return raw
-  return spaced
+  return String(name || '')
+    .replace(/[-_]+/g, ' ')
+    .trim()
     .split(' ')
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ')
 }
 
-function truncate(text, max = 100) {
-  const str = String(text || '').trim()
-  if (str.length <= max) return str
-  return `${str.slice(0, max - 1)}…`
+/** Portada generada: código del proyecto sobre retícula, sin necesidad de capturas. */
+function Cover({ code, index, highlights, large }) {
+  return (
+    <div
+      className={
+        'relative isolate flex flex-col justify-between overflow-hidden rounded-xl bg-deep p-5 text-cream dark:bg-[#0E2A47] ' +
+        (large ? 'min-h-[190px] md:min-h-full md:p-7' : 'min-h-[160px]')
+      }
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(rgba(241,239,236,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(241,239,236,0.08)_1px,transparent_1px)] [background-size:28px_28px]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-taupe/30 blur-3xl transition-transform duration-700 group-hover:scale-125"
+      />
+      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-cream/60">
+        <span>/{String(index).padStart(2, '0')}</span>
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-cream/25" />
+          <span className="h-2 w-2 rounded-full bg-cream/25" />
+          <span className="h-2 w-2 rounded-full bg-cream/50" />
+        </span>
+      </div>
+      <div
+        aria-hidden="true"
+        className={
+          'font-extrabold leading-none tracking-tightest text-cream/95 transition-transform duration-500 group-hover:-translate-y-1 ' +
+          (large ? 'text-6xl md:text-8xl' : 'text-5xl md:text-6xl')
+        }
+      >
+        {code}
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {highlights.map((h) => (
+          <li key={h} className="rounded-full border border-cream/20 bg-cream/[0.06] px-2.5 py-1 text-[11px] font-medium text-cream/85">
+            {h}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 }
 
-export default function ProjectsSection({ username = 'D13G0ARJ', isDark = false }) {
+function FeaturedCard({ project, index, lang, t, large }) {
+  const highlights = pick(project.highlights, lang) || []
+  return (
+    <TiltCard max={large ? 3 : 5} className="rounded-2xl">
+      <article
+        className={
+          'surface flex h-full flex-col gap-5 p-3 transition-[border-color,box-shadow] duration-300 hover:border-deep/25 hover:shadow-[0_30px_60px_-30px_rgba(18,52,88,0.35)] dark:hover:border-cream/25 ' +
+          (large ? 'md:grid md:grid-cols-[1fr_1.15fr] md:gap-8' : '')
+        }
+      >
+        <Cover code={project.code} index={index} highlights={highlights} large={large} />
+
+        <div className={'flex flex-1 flex-col px-2 pb-3 ' + (large ? 'md:py-4 md:pr-4' : '')}>
+          <span className="eyebrow">{pick(project.kicker, lang)}</span>
+          <h3 className="mt-2 text-2xl font-bold tracking-tight text-deep md:text-3xl dark:text-cream">
+            {pick(project.title, lang)}
+          </h3>
+
+          <div className="mt-4 rounded-xl border-l-2 border-deep/30 bg-deep/[0.03] px-4 py-3 dark:border-taupe/40 dark:bg-cream/[0.03]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-deep/50 dark:text-cream/45">
+              {t('projects.problem')}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-deep/80 dark:text-cream/75">{pick(project.problem, lang)}</p>
+          </div>
+
+          <p className="mt-4 hidden text-sm leading-relaxed text-deep/70 sm:block dark:text-cream/65">{pick(project.description, lang)}</p>
+
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {project.topics.map((topic) => (
+              <li key={topic} className="chip">
+                {topic}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto flex flex-wrap gap-3 pt-6">
+            <a href={project.html_url} target="_blank" rel="noreferrer" className="btn-primary group/btn !min-h-[42px]">
+              <FiGithub />
+              {t('projects.viewCode')}
+              <FiArrowUpRight className="transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+            </a>
+            {project.homepage && (
+              <a href={project.homepage} target="_blank" rel="noreferrer" className="btn-ghost !min-h-[42px]">
+                <FiExternalLink />
+                {t('projects.demo')}
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    </TiltCard>
+  )
+}
+
+function RepoCard({ repo, lang, t }) {
+  const override = repoOverrides[(repo.name || '').toLowerCase()]
+  const description = pick(override?.description, lang) || repo.description || ''
+  const topics = (override?.topics ?? (repo.topics?.length ? repo.topics : [repo.language])).filter(Boolean).slice(0, 4)
+
+  let updated = ''
+  try {
+    updated = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric' }).format(new Date(repo.updated_at))
+  } catch {
+    // ignore
+  }
+
+  return (
+    <a
+      href={repo.homepage || repo.html_url}
+      target="_blank"
+      rel="noreferrer"
+      className="surface group flex h-full flex-col p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-deep/25 hover:shadow-[0_20px_40px_-24px_rgba(18,52,88,0.35)] active:scale-[0.99] dark:hover:border-cream/25"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h4 className="text-base font-semibold tracking-tight text-deep dark:text-cream">{formatRepoTitle(repo.name)}</h4>
+        <FiArrowUpRight
+          className="mt-1 shrink-0 text-deep/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-deep dark:text-cream/40 dark:group-hover:text-cream"
+          aria-hidden="true"
+        />
+      </div>
+      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-deep/65 dark:text-cream/60">{description}</p>
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        {topics.map((topic) => (
+          <span key={topic} className="chip !px-2.5 !py-0.5 !text-[11px]">
+            {topic}
+          </span>
+        ))}
+      </div>
+      <div className="mt-4 flex items-center gap-4 border-t border-deep/10 pt-3 text-xs text-deep/50 dark:border-cream/10 dark:text-cream/45">
+        {updated && (
+          <span>
+            {t('projects.updated')} {updated}
+          </span>
+        )}
+        {repo.stargazers_count > 0 && (
+          <span className="flex items-center gap-1">
+            <FiStar /> {repo.stargazers_count}
+          </span>
+        )}
+      </div>
+    </a>
+  )
+}
+
+export default function ProjectsSection() {
   const { t, i18n } = useTranslation()
-  const { token } = theme.useToken()
+  const lang = i18n.language?.startsWith('en') ? 'en' : 'es'
 
-  const lang = useMemo(() => {
-    return (i18n.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'
-  }, [i18n.language])
-
-  const featuredUrls = useMemo(() => mainProjects.map((p) => p.html_url).filter(Boolean), [])
-  const forcedRepoNames = useMemo(() => ['mining-supervisor-scheduler'], [])
-  const { repos: apiRepos, loading, error } = useGitHubProjects({
-    username,
-    excludeUrls: featuredUrls,
+  const excludeUrls = useMemo(() => featuredProjects.map((p) => p.html_url), [])
+  const { repos, loading, error } = useGitHubProjects({
+    username: USERNAME,
+    excludeUrls,
     forceIncludeNames: forcedRepoNames,
   })
 
-  const tagStyle = useMemo(() => {
-    return {
-      backgroundColor: isDark ? 'rgba(212, 201, 190, 0.08)' : token.colorBgLayout,
-      borderColor: isDark ? 'rgba(212, 201, 190, 0.28)' : token.colorBorder,
-      color: token.colorText,
-      fontWeight: 500,
-      marginBottom: 8,
-    }
-  }, [isDark, token])
-
-  const pillStyle = useMemo(() => {
-    return {
-      backgroundColor: isDark ? 'rgba(212, 201, 190, 0.08)' : token.colorBgLayout,
-      borderColor: isDark ? 'rgba(212, 201, 190, 0.28)' : token.colorBorder,
-      color: token.colorText,
-      fontWeight: 600,
-      marginInlineEnd: 0,
-      marginBottom: 0,
-      paddingInline: 10,
-    }
-  }, [isDark, token])
-
-  const mergedProjects = useMemo(() => {
-    return [...mainProjects, ...(Array.isArray(apiRepos) ? apiRepos : [])]
-  }, [apiRepos])
-
-  const projectsForRender = useMemo(() => {
-    const repoOverrides = {
-      'nexus-wms': {
-        topics: [
-          'Laravel 11',
-          'Livewire 3',
-          'MySQL 8',
-          'Redis',
-          'Docker',
-          'RBAC',
-          'Queues',
-          'Flask (Microservice)',
-        ],
-        description: {
-          es: 'Warehouse Management System multi-sucursal, diseñado para demostrar arquitectura empresarial en Laravel. Implementa RBAC granular (Spatie Permission), transacciones atómicas de inventario, importaciones masivas asíncronas con colas/Redis, reportes PDF en background y base para microservicio Flask de analítica predictiva, todo containerizado con Docker.',
-          en: 'Multi-branch Warehouse Management System built to showcase enterprise Laravel architecture. Includes granular RBAC (Spatie Permission), atomic inventory transactions, async bulk imports with queues/Redis, background PDF reporting, and a foundation for a Flask microservice for predictive analytics—fully containerized with Docker.',
-        },
-      },
-      'mining-supervisor-scheduler': {
-        topics: ['React 18', 'Algoritmos', 'Scheduling', 'Modelo N×M', 'Vite'],
-        description: {
-          es: "Motor de planificación algorítmica para asignación de turnos bajo restricciones estrictas (regla N×M). Incluye validaciones en tiempo real y lógica de autocorrección para garantizar continuidad operativa.",
-          en: 'Algorithmic scheduling engine for shift assignment under strict constraints (N×M rule). Includes real-time validations and self-correction logic to ensure operational continuity.',
-        },
-      },
-    }
-
-    return mergedProjects.map((repo) => {
-      const key = (repo?.name || '').toLowerCase()
-      const override = repoOverrides[key]
-      const base = { ...repo }
-
-      const nextTopics = override && Array.isArray(override.topics) ? override.topics : repo.topics
-      const nextDescription = override?.description
-        ? resolveI18nText(override.description, lang)
-        : resolveI18nText(repo.description, lang)
-      const nextTitle = resolveI18nText(repo.title, lang) || repo.name
-
-      return {
-        ...base,
-        name: nextTitle,
-        description: nextDescription,
-        topics: nextTopics,
-      }
-    })
-  }, [lang, mergedProjects])
-
-  const lastPushedAt = useMemo(() => {
-    if (!Array.isArray(apiRepos) || apiRepos.length === 0) return null
-    const max = apiRepos.reduce((acc, r) => {
-      const ts = new Date(r?.updated_at || 0).getTime()
-      return ts > acc ? ts : acc
-    }, 0)
-    return max ? new Date(max) : null
-  }, [apiRepos])
-
-  const formattedLastPush = useMemo(() => {
-    if (!lastPushedAt) return ''
-    try {
-      return new Intl.DateTimeFormat(i18n.language || 'es', {
-        year: 'numeric',
-        month: 'short',
-        day: '2-digit',
-      }).format(lastPushedAt)
-    } catch {
-      return lastPushedAt.toISOString().slice(0, 10)
-    }
-  }, [i18n.language, lastPushedAt])
+  const [first, ...rest] = featuredProjects
 
   return (
-    <section id="projects" className="max-w-6xl mx-auto px-4 py-10 scroll-mt-24">
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-3">
-          <div>
-            <div className="flex items-center gap-3">
-              <CodeOutlined style={{ fontSize: 22, color: token.colorTextSecondary }} />
-              <Title level={2} style={{ margin: 0, color: token.colorTextHeading }}>
-                {t('sections.projects')}
-              </Title>
-            </div>
-            <Paragraph style={{ margin: '8px 0 0', color: token.colorTextSecondary }}>
-              {t('projects.subtitle')}
-            </Paragraph>
-          </div>
-          <Text type="secondary">github.com/{username}</Text>
-        </div>
+    <section id="projects" className="py-16 md:py-32">
+      <div className="container-x">
+        <SectionHeading
+          index="01"
+          eyebrow={t('projects.eyebrow')}
+          title={t('projects.title')}
+          subtitle={t('projects.subtitle')}
+        />
 
-        <Space size={8} wrap style={{ marginBottom: 14 }}>
-          <Tag style={pillStyle} bordered>
-            {t('projects.summary.featured')}: {mainProjects.length}
-          </Tag>
-          <Tag style={pillStyle} bordered>
-            {t('projects.summary.total')}: {projectsForRender.length}
-          </Tag>
-          {formattedLastPush && (
-            <Tag style={pillStyle} bordered>
-              {t('projects.summary.lastPush')}: {formattedLastPush}
-            </Tag>
-          )}
-        </Space>
-      </motion.div>
-
-      {loading && (
-        <div>
-          <Paragraph style={{ color: token.colorTextSecondary }}>{t('projects.loading')}</Paragraph>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <Card
-                key={idx}
-                style={{ borderRadius: 16 }}
-                styles={{ body: { padding: 16 } }}
-              >
-                <Skeleton active paragraph={{ rows: 3 }} />
-              </Card>
+        <div className="grid gap-6">
+          <Reveal>
+            <FeaturedCard project={first} index={1} lang={lang} t={t} large />
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2">
+            {rest.map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.1} className="h-full">
+                <FeaturedCard project={p} index={i + 2} lang={lang} t={t} />
+              </Reveal>
             ))}
           </div>
         </div>
-      )}
 
-      {!loading && error && (
-        <Alert
-          type="error"
-          showIcon
-          message={t('projects.error')}
-          description={String(error?.message || error)}
-        />
-      )}
+        <Reveal className="mb-6 mt-14 flex md:mt-20 items-end justify-between gap-4">
+          <h3 className="text-xl font-bold tracking-tight text-deep md:text-2xl dark:text-cream">{t('projects.otherSection')}</h3>
+          <a
+            href={`https://github.com/${USERNAME}?tab=repositories`}
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline flex items-center gap-1 text-sm font-medium text-deep/70 hover:text-deep dark:text-cream/65 dark:hover:text-cream"
+          >
+            {t('projects.allRepos')} <FiArrowUpRight />
+          </a>
+        </Reveal>
 
-      {!loading && apiRepos.length === 0 && !error && (
-        <Alert type="info" showIcon message={t('projects.empty')} />
-      )}
+        {loading && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={t('projects.loading')}>
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="surface h-48 animate-pulse p-5">
+                <div className="h-4 w-1/2 rounded bg-deep/10 dark:bg-cream/10" />
+                <div className="mt-4 h-3 w-full rounded bg-deep/[0.07] dark:bg-cream/[0.07]" />
+                <div className="mt-2 h-3 w-4/5 rounded bg-deep/[0.07] dark:bg-cream/[0.07]" />
+              </div>
+            ))}
+          </div>
+        )}
 
-      {(mainProjects.length > 0 || (!loading && apiRepos.length > 0)) && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {/* 1) Destacados */}
-          <Row gutter={[16, 16]} align="stretch">
-            {projectsForRender.slice(0, mainProjects.length).map((repo, index) => {
-              const topics = normalizeTopics(repo.topics)
-              const hasDemo = Boolean(repo.homepage)
+        {!loading && error && (
+          <p role="alert" className="surface p-5 text-sm text-deep/70 dark:text-cream/65">
+            {t('projects.error')}
+          </p>
+        )}
 
-              const isFeaturedMain = index === 0
-              const colProps = {
-                xs: 24,
-                md: isFeaturedMain ? 24 : 12,
-                lg: isFeaturedMain ? 24 : 12,
-              }
+        {!loading && !error && repos.length === 0 && (
+          <p className="text-sm text-deep/60 dark:text-cream/55">{t('projects.empty')}</p>
+        )}
 
-              return (
-                <Col key={repo.id} {...colProps} className="flex">
-                  <Card
-                    title={repo.name}
-                    hoverable
-                    className="glass-card lift-card h-full flex flex-col"
-                    variant="outlined"
-                    style={{
-                      borderRadius: 16,
-                      flex: 1,
-                      width: '100%',
-                      height: '100%',
-                    }}
-                    styles={{
-                      header: { borderColor: token.colorBorder },
-                      body: { display: 'flex', flexDirection: 'column', gap: 12, flex: 1 },
-                    }}
-                  >
-                    <Paragraph style={{ margin: 0, color: token.colorTextSecondary }}>
-                      {repo.description || ''}
-                    </Paragraph>
-
-                    {topics.length > 0 && (
-                      <Space wrap>
-                        {topics.slice(0, 8).map((topic) => (
-                          <Tag key={topic} style={tagStyle}>
-                            {topic}
-                          </Tag>
-                        ))}
-                      </Space>
-                    )}
-
-                    <Space wrap className="mt-auto" style={{ paddingTop: 8 }}>
-                      <Button type="primary" href={repo.html_url} target="_blank" rel="noreferrer">
-                        {t('projects.viewCode')}
-                      </Button>
-                      {hasDemo && (
-                        <Button href={repo.homepage} target="_blank" rel="noreferrer">
-                          {t('projects.demo')}
-                        </Button>
-                      )}
-                    </Space>
-                  </Card>
-                </Col>
-              )
-            })}
-          </Row>
-
-          {/* 2) Divisor */}
-          <Divider plain orientation="left" style={{ margin: '18px 0 14px' }}>
-            <span style={{ color: token.colorTextSecondary, fontWeight: 600 }}>
-              {t('projects.otherSection')}
-            </span>
-          </Divider>
-
-          {/* 3) Automáticos */}
-          <Row gutter={[16, 16]} align="stretch">
-            {projectsForRender.slice(mainProjects.length).map((repo) => {
-              const title = formatRepoTitle(repo.name)
-              const description = truncate(repo.description, 100)
-
-              const topics = normalizeTopics(repo.topics)
-              const inferredTags = topics.length > 0 ? topics : [repo.language].filter(Boolean)
-              const hasDemo = Boolean(repo.homepage)
-
-              return (
-                <Col key={repo.id} xs={24} md={12} lg={8} className="flex">
-                  <Card
-                    title={title}
-                    hoverable
-                    className="glass-card lift-card h-full flex flex-col"
-                    variant="outlined"
-                    style={{
-                      borderRadius: 16,
-                      flex: 1,
-                      width: '100%',
-                      height: '100%',
-                    }}
-                    styles={{
-                      header: { borderColor: token.colorBorder },
-                      body: { display: 'flex', flexDirection: 'column', gap: 12, flex: 1 },
-                    }}
-                  >
-                    <Paragraph style={{ margin: 0, color: token.colorTextSecondary }}>
-                      {description}
-                    </Paragraph>
-
-                    {inferredTags.length > 0 && (
-                      <Space wrap>
-                        {inferredTags.slice(0, 8).map((topic) => (
-                          <Tag key={topic} style={tagStyle}>
-                            {topic}
-                          </Tag>
-                        ))}
-                      </Space>
-                    )}
-
-                    <Space wrap className="mt-auto" style={{ paddingTop: 8 }}>
-                      <Button type="primary" href={repo.html_url} target="_blank" rel="noreferrer">
-                        {t('projects.viewCode')}
-                      </Button>
-                      {hasDemo && (
-                        <Button href={repo.homepage} target="_blank" rel="noreferrer">
-                          {t('projects.demo')}
-                        </Button>
-                      )}
-                    </Space>
-                  </Card>
-                </Col>
-              )
-            })}
-          </Row>
-        </motion.div>
-      )}
+        {!loading && repos.length > 0 && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {repos.slice(0, 6).map((repo, i) => (
+              <Reveal key={repo.id} delay={(i % 3) * 0.08} className={'h-full' + (i >= 3 ? ' hidden sm:block' : '')}>
+                <RepoCard repo={repo} lang={lang} t={t} />
+              </Reveal>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   )
 }

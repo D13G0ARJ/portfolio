@@ -1,52 +1,55 @@
 # Portfolio — Diego Rodríguez
 
-Portafolio profesional construido como SPA moderna, con énfasis en **UX premium**, **modo claro/oscuro**, **i18n ES/EN** y una sección de proyectos “viva” que combina destacados curados + repositorios desde GitHub.
+Portafolio profesional construido como SPA moderna, con énfasis en **diseño propio**, **animaciones cuidadas en escritorio y móvil**, **modo claro/oscuro**, **i18n ES/EN** y una sección de proyectos “viva” que combina casos destacados curados + repositorios desde GitHub.
 
-## Tecnologías utilizadas
+## Tecnologías
 
-### Frontend
-- **React**: UI por componentes y renderizado declarativo.
-- **Vite**: tooling y bundling moderno para SPA.
+- **React 19 + Vite**: SPA por componentes.
+- **Tailwind CSS**: sistema de diseño propio (paleta `cream / taupe / deep / night`, componentes `.btn`, `.chip`, `.surface`, `.eyebrow` en `src/index.css`). Modo oscuro con `darkMode: ['selector', '[data-theme="dark"]']`.
+- **Framer Motion**: animaciones de entrada, scroll y micro-interacciones.
+- **View Transition API**: revelado circular al cambiar de tema (si el navegador lo soporta).
+- **i18next + react-i18next**: traducciones ES/EN persistidas en `localStorage`.
+- **react-icons**: iconografía (Feather + Simple Icons).
+- **GitHub REST API**: repos recientes y número de repos públicos, con caché en `sessionStorage` (1 h).
 
-### UI / Design System
-- **Ant Design (v5)**: componentes base (Card, Button, Tag, Switch, Timeline, Grid, Divider, etc.).
-- **@ant-design/icons**: iconografía integrada con AntD.
+## Estructura de la página
 
-### Estilos
-- **Tailwind CSS**: utilidades para layout, spacing y responsividad.
-- **CSS custom + tokens**: refinamientos (glassmorphism, focus-visible, micro-interacciones).
-- Tipografía: **Inter** vía Google Fonts.
+1. **Hero**: monograma con órbita de tecnologías, nombre con revelado por palabras, cursor de terminal, CTA principal, descarga de CV y contadores animados.
+2. **Proyectos**: casos destacados (reto, arquitectura y stack) con portada generada + repos recientes de GitHub.
+3. **Experiencia**: línea de tiempo de una columna que se dibuja con el scroll.
+4. **Stack**: marquesina de tecnologías + skills por área (núcleo resaltado).
+5. **Sobre mí**: principios de trabajo.
+6. **Contacto**: CTA final con email, copiar al portapapeles y redes.
 
-### Animaciones
-- **Framer Motion**: reveal al scroll y micro-interacciones.
-- **View Transition API (circular reveal)**: transición avanzada al alternar tema (cuando el navegador lo soporta).
+## Animaciones
 
-### Internacionalización (i18n)
-- **i18next + react-i18next**: traducciones ES/EN con persistencia del idioma.
+- `Reveal` (`src/components/ui/Reveal.jsx`): aparición al hacer scroll; en móvil usa menos desplazamiento y duraciones más cortas.
+- Header que se compacta al hacer scroll, barra de progreso de lectura e indicador de sección activa (scroll-spy).
+- Inclinación 3D y brillo en tarjetas **solo con hover real** (`(hover: hover) and (pointer: fine)`); en táctil, efecto de pulsación.
+- Menú móvil a pantalla completa con entrada escalonada.
+- Todo respeta `prefers-reduced-motion` (`MotionConfig reducedMotion="user"` + reglas CSS).
 
-### Datos (GitHub)
-- **GitHub REST API**:
-	- `useGitHubProjects`: carga repos recientes con filtrado (excluye destacados, forks poco relevantes, etc.) y soporte de inclusión forzada.
-	- `useGitHubProfile`: stats del perfil (repos/followers/following) con cache en `sessionStorage` (TTL) para reducir llamadas.
-- **Arquitectura híbrida en Proyectos**:
-	- “Destacados” curados (manual) con jerarquía visual.
-	- “Otros Experimentos & Repositorios” desde la API.
-	- Overrides locales para mejorar copy/tagging cuando GitHub no provee buena descripción.
+## SEO y redes
 
-## Theming (Light/Dark)
-- Persistencia en `localStorage`.
-- `data-theme` en `<html>` para alternar estilos globales.
-- Tokens de AntD configurados en `ConfigProvider` para mantener consistencia con la paleta del proyecto.
+- `meta description`, Open Graph y Twitter Card en `index.html`, con imagen `public/og-image.png` (1200×630).
+- Favicon SVG con monograma y `apple-touch-icon.png`.
+- **Pendiente al desplegar**: cambiar `/og-image.png` por la URL absoluta del dominio (LinkedIn/WhatsApp lo requieren) y añadir `og:url` / `canonical`.
 
-## Accesibilidad y UX
-- Estados `:focus-visible` para navegación por teclado.
-- Controles del header con etiquetas explícitas (Idioma/Tema) para claridad.
-- Layout responsive (mobile-first) y cards con alturas consistentes.
+## Accesibilidad
 
-## Calidad / Tooling
-- **ESLint**: reglas base + plugins recomendados para React Hooks y Fast Refresh.
+- Áreas táctiles mínimas de 44 px, enlace “saltar al contenido”, `focus-visible` visible, `aria-current` en la navegación y tema/idioma aplicados antes del primer pintado (sin parpadeo).
 
-## Estructura (alto nivel)
-- `src/components`: secciones UI (Hero, Skills, Experience, Projects, Footer, Header).
-- `src/hooks`: hooks de tema y de datos (`useTheme`, `useGitHubProjects`, `useGitHubProfile`).
-- `src/data`: traducciones i18n y data estática.
+## Estructura de código
+
+- `src/components`: secciones (`HeaderBar`, `HeroSection`, `ProjectsSection`, `ExperienceSection`, `SkillsSection`, `ValueProposition`, `FooterBar`).
+- `src/components/ui`: piezas reutilizables (`Reveal`, `SectionHeading`, `TiltCard`, `Counter`, `Monogram`, `ThemeToggle`, `LangToggle`).
+- `src/hooks`: `useTheme`, `useActiveSection`, `useMediaQuery`, `useGitHubProjects`, `useGitHubProfile`.
+- `src/data`: traducciones, skills, proyectos destacados y redes.
+
+## Scripts
+
+```bash
+npm run dev      # servidor de desarrollo
+npm run build    # build de producción
+npm run lint     # ESLint
+```

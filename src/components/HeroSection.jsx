@@ -161,18 +161,7 @@ export default function HeroSection() {
         className="container-x grid items-center gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-10"
       >
         <div>
-          <motion.span
-            variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/[0.08] px-3 py-1.5 text-xs font-medium text-emerald-800 dark:text-emerald-300"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            {t('hero.available')}
-          </motion.span>
-
-          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.02] tracking-tightest text-deep sm:text-6xl lg:text-7xl dark:text-cream">
+          <h1 className="text-[2.6rem] font-extrabold leading-[1.02] tracking-tightest text-deep sm:text-6xl lg:text-7xl dark:text-cream">
             <motion.span variants={item} className="block text-lg font-medium tracking-normal text-deep/60 sm:text-xl dark:text-cream/55">
               {t('hero.greeting')}
             </motion.span>

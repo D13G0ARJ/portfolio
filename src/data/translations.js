@@ -4,7 +4,6 @@ export const resources = {
       brand: 'Diego Rodríguez',
       skip: 'Saltar al contenido',
       hero: {
-        available: 'Disponible para nuevos proyectos',
         greeting: 'Hola, soy',
         name: 'Diego Rodríguez',
         role: 'Software Engineer · Full Stack & Web Ops',
@@ -144,7 +143,6 @@ export const resources = {
       brand: 'Diego Rodríguez',
       skip: 'Skip to content',
       hero: {
-        available: 'Available for new projects',
         greeting: "Hi, I'm",
         name: 'Diego Rodríguez',
         role: 'Software Engineer · Full Stack & Web Ops',

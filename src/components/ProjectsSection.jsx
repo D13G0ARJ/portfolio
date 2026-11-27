@@ -6,6 +6,7 @@ import { useGitHubProjects } from '../hooks/useGitHubProjects'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import TiltCard from './ui/TiltCard'
+import ArchitectureDiagram from './ArchitectureDiagram'
 
 const USERNAME = 'D13G0ARJ'
 
@@ -79,7 +80,11 @@ function FeaturedCard({ project, index, lang, t, large }) {
           (large ? 'md:grid md:grid-cols-[1fr_1.15fr] md:gap-8' : '')
         }
       >
-        <Cover code={project.code} index={index} highlights={highlights} large={large} />
+        {project.diagram ? (
+          <ArchitectureDiagram index={index} />
+        ) : (
+          <Cover code={project.code} index={index} highlights={highlights} large={large} />
+        )}
 
         <div className={'flex flex-1 flex-col px-2 pb-3 ' + (large ? 'md:py-4 md:pr-4' : '')}>
           <span className="eyebrow">{pick(project.kicker, lang)}</span>

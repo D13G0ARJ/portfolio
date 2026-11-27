@@ -4,6 +4,7 @@ export const featuredProjects = [
     id: 'nexus-wms',
     repo: 'nexus-wms',
     code: 'WMS',
+    diagram: true,
     title: {
       es: 'Nexus WMS',
       en: 'Nexus WMS',

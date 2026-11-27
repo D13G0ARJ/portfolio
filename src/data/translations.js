@@ -51,6 +51,10 @@ export const resources = {
         empty: 'No hay más repositorios para mostrar.',
         allRepos: 'Ver todo en GitHub',
         updated: 'Actualizado',
+        architecture: 'Arquitectura',
+        architectureLabel: 'Diagrama de arquitectura de Nexus WMS: navegador, Laravel, MySQL, Redis, workers de colas y microservicio Flask dentro de Docker.',
+        archHintHover: 'Pasa el cursor sobre un componente para ver qué hace y cómo se conecta.',
+        archHintTap: 'Toca un componente para ver qué hace y cómo se conecta.',
       },
       experience: {
         eyebrow: 'Trayectoria',
@@ -187,6 +191,10 @@ export const resources = {
         empty: 'No more repositories to show.',
         allRepos: 'See all on GitHub',
         updated: 'Updated',
+        architecture: 'Architecture',
+        architectureLabel: 'Nexus WMS architecture diagram: browser, Laravel, MySQL, Redis, queue workers and a Flask microservice inside Docker.',
+        archHintHover: 'Hover over a component to see what it does and how it connects.',
+        archHintTap: 'Tap a component to see what it does and how it connects.',
       },
       experience: {
         eyebrow: 'Career',

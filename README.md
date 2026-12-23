@@ -14,12 +14,13 @@ Portafolio profesional construido como SPA moderna, con énfasis en **diseño pr
 
 ## Estructura de la página
 
-1. **Hero**: monograma con órbita de tecnologías, nombre con revelado por palabras, cursor de terminal, CTA principal, descarga de CV y contadores animados.
-2. **Proyectos**: casos destacados (reto, arquitectura y stack) con portada generada + repos recientes de GitHub.
-3. **Experiencia**: línea de tiempo de una columna que se dibuja con el scroll.
-4. **Stack**: marquesina de tecnologías + skills por área (núcleo resaltado).
-5. **Sobre mí**: principios de trabajo.
-6. **Contacto**: CTA final con email, copiar al portapapeles y redes.
+1. **Hero**: monograma con órbita de tecnologías, nombre con revelado por palabras, cursor de terminal, CTA principal, descarga de CV (PDF en español o inglés según el idioma activo) y contadores animados.
+2. **Servicios**: cuatro ofertas con lo que recibe el cliente, el stack de cada una y una llamada a contacto.
+3. **Proyectos**: casos destacados (reto, stack, captura real y enlaces a código y descarga) + repos seleccionados de GitHub en orden curado.
+4. **Experiencia y formación**: línea de tiempo de una columna que se dibuja con el scroll.
+5. **Stack**: marquesina de tecnologías + skills por área (núcleo resaltado).
+6. **Sobre mí**: principios de trabajo.
+7. **Contacto**: CTA final con email, copiar al portapapeles y redes.
 
 ## Animaciones
 

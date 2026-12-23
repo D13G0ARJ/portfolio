@@ -8,7 +8,7 @@ export const resources = {
         name: 'Diego Rodríguez',
         role: 'Ingeniero de Sistemas · Full Stack & Web Ops',
         lead:
-          'Construyo y opero sistemas web que no se caen. Soy Ingeniero de Sistemas y combino desarrollo Full Stack (Laravel, Vue, React) con mentalidad DevOps para convertir requerimientos de negocio complejos en software rápido, seguro y mantenible.',
+          'Construyo y opero sistemas web que no se caen. Soy Ingeniero de Sistemas y combino desarrollo Full Stack (Laravel, Node.js, Python, Vue, React) con mentalidad DevOps para convertir requerimientos de negocio complejos en software rápido, seguro y mantenible.',
         location: 'Venezuela · Remoto',
         stats: {
           years: 'años de experiencia',
@@ -44,13 +44,13 @@ export const resources = {
         items: {
           custom: {
             title: 'Sistemas web a medida',
-            text: 'Aplicaciones de gestión hechas para tu proceso: inventario, ventas, facturación, reservas o paneles administrativos.',
+            text: 'Aplicaciones de gestión hechas para tu proceso: inventario, ventas, facturación, reservas o paneles administrativos. En Laravel, Node.js o Python, según lo que convenga al proyecto.',
             points: [
               'Usuarios, roles y permisos por módulo',
               'Reportes en PDF y Excel, importaciones masivas',
               'Diseño adaptable a móvil y escritorio',
             ],
-            stack: ['Laravel', 'Vue 3', 'React', 'MySQL', 'PostgreSQL'],
+            stack: ['Laravel', 'Node.js', 'Python', 'Vue 3', 'React', 'PostgreSQL'],
           },
           maintenance: {
             title: 'Mantenimiento y rescate de aplicaciones Laravel',
@@ -183,7 +183,7 @@ export const resources = {
         cards: {
           architecture: {
             title: 'Arquitectura sólida',
-            text: 'Sistemas modulares en Laravel, Vue y React pensados para escalar, con código limpio y mantenible a largo plazo.',
+            text: 'Sistemas modulares en Laravel, Node.js, Vue y React pensados para escalar, con código limpio y mantenible a largo plazo.',
           },
           ops: {
             title: 'Estabilidad operativa',
@@ -225,7 +225,7 @@ export const resources = {
         name: 'Diego Rodríguez',
         role: 'Systems Engineer · Full Stack & Web Ops',
         lead:
-          'I build and run web systems that stay up. I am a Systems Engineer who combines Full Stack development (Laravel, Vue, React) with a DevOps mindset to turn complex business requirements into fast, secure, maintainable software.',
+          'I build and run web systems that stay up. I am a Systems Engineer who combines Full Stack development (Laravel, Node.js, Python, Vue, React) with a DevOps mindset to turn complex business requirements into fast, secure, maintainable software.',
         location: 'Venezuela · Remote',
         stats: {
           years: 'years of experience',
@@ -261,13 +261,13 @@ export const resources = {
         items: {
           custom: {
             title: 'Custom web systems',
-            text: 'Management applications built around your process: inventory, sales, invoicing, bookings or admin dashboards.',
+            text: 'Management applications built around your process: inventory, sales, invoicing, bookings or admin dashboards. In Laravel, Node.js or Python, whichever fits the project.',
             points: [
               'Users, roles and per-module permissions',
               'PDF and Excel reports, bulk imports',
               'Responsive design for mobile and desktop',
             ],
-            stack: ['Laravel', 'Vue 3', 'React', 'MySQL', 'PostgreSQL'],
+            stack: ['Laravel', 'Node.js', 'Python', 'Vue 3', 'React', 'PostgreSQL'],
           },
           maintenance: {
             title: 'Laravel maintenance and rescue',
@@ -400,7 +400,7 @@ export const resources = {
         cards: {
           architecture: {
             title: 'Solid architecture',
-            text: 'Modular Laravel, Vue and React systems built to scale, with clean code that stays maintainable over time.',
+            text: 'Modular Laravel, Node.js, Vue and React systems built to scale, with clean code that stays maintainable over time.',
           },
           ops: {
             title: 'Operational stability',

@@ -5,6 +5,7 @@ import FooterBar from './components/FooterBar'
 import HeaderBar from './components/HeaderBar'
 import HeroSection from './components/HeroSection'
 import ProjectsSection from './components/ProjectsSection'
+import ServicesSection from './components/ServicesSection'
 import SkillsSection from './components/SkillsSection'
 import ValueProposition from './components/ValueProposition'
 import { useTheme } from './hooks/useTheme'
@@ -24,6 +25,7 @@ function App() {
       <HeaderBar isDark={isDark} onThemeChange={(next) => setTheme(next ? 'dark' : 'light')} />
       <main>
         <HeroSection />
+        <ServicesSection />
         <ProjectsSection />
         <ExperienceSection />
         <SkillsSection />

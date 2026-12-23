@@ -17,7 +17,7 @@ export default function ValueProposition() {
   return (
     <section id="about" className="border-t border-deep/10 bg-paper/60 py-16 md:py-32 dark:border-cream/10 dark:bg-coal/40">
       <div className="container-x">
-        <SectionHeading index="04" eyebrow={t('about.eyebrow')} title={t('about.title')} subtitle={t('about.subtitle')} />
+        <SectionHeading index="05" eyebrow={t('about.eyebrow')} title={t('about.title')} subtitle={t('about.subtitle')} />
 
         <motion.ul
           className="grid gap-px overflow-hidden rounded-2xl border border-deep/10 bg-deep/10 sm:grid-cols-2 lg:grid-cols-4 dark:border-cream/10 dark:bg-cream/10"

@@ -7,7 +7,7 @@ import LangToggle from './ui/LangToggle'
 import Monogram from './ui/Monogram'
 import ThemeToggle from './ui/ThemeToggle'
 
-const NAV_IDS = ['home', 'projects', 'experience', 'stack', 'about', 'contact']
+const NAV_IDS = ['home', 'services', 'projects', 'experience', 'stack', 'about', 'contact']
 
 function scrollToId(id) {
   const el = document.getElementById(id)

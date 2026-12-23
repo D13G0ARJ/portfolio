@@ -17,7 +17,7 @@ export default function ExperienceSection() {
     <section id="experience" className="border-y border-deep/10 bg-paper/60 py-16 md:py-32 dark:border-cream/10 dark:bg-coal/40">
       <div className="container-x">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow={t('experience.eyebrow')}
           title={t('experience.title')}
           subtitle={t('experience.subtitle')}

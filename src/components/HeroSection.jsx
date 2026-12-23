@@ -119,7 +119,7 @@ function Portrait() {
 }
 
 export default function HeroSection() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { profile } = useGitHubProfile({ username: 'D13G0ARJ' })
   const canHover = useCanHover()
 
@@ -133,6 +133,11 @@ export default function HeroSection() {
     mx.set(e.clientX - r.left)
     my.set(e.clientY - r.top)
   }
+
+  const isEn = (i18n.language || 'es').startsWith('en')
+  const cvFile = isEn
+    ? { href: '/cv-en.pdf', name: 'Diego-Rodriguez-CV-EN.pdf' }
+    : { href: '/cv-es.pdf', name: 'Diego-Rodriguez-CV-ES.pdf' }
 
   const stats = [
     { value: 3, suffix: '+', label: t('hero.stats.years') },
@@ -183,7 +188,7 @@ export default function HeroSection() {
               {t('hero.cta.contact')}
               <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <a href="/cv.pdf" download="Diego-Rodriguez-CV.pdf" className="btn-ghost group w-full sm:w-auto">
+            <a href={cvFile.href} download={cvFile.name} className="btn-ghost group w-full sm:w-auto">
               <FiDownload className="transition-transform group-hover:translate-y-0.5" />
               {t('hero.cta.cv')}
             </a>

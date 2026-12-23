@@ -21,7 +21,7 @@ export default function SkillsSection() {
   return (
     <section id="stack" className="py-16 md:py-32">
       <div className="container-x">
-        <SectionHeading index="03" eyebrow={t('stack.eyebrow')} title={t('stack.title')} subtitle={t('stack.subtitle')} />
+        <SectionHeading index="04" eyebrow={t('stack.eyebrow')} title={t('stack.title')} subtitle={t('stack.subtitle')} />
       </div>
 
       <Reveal className="mb-14">

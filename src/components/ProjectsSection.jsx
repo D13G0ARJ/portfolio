@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FiArrowUpRight, FiExternalLink, FiGithub, FiStar } from 'react-icons/fi'
-import { featuredProjects, forcedRepoNames, repoOverrides } from '../data/projects'
+import { FiArrowUpRight, FiDownload, FiExternalLink, FiGithub, FiStar } from 'react-icons/fi'
+import { featuredProjects, forcedRepoNames, repoOverrides, repoPriority } from '../data/projects'
 import { useGitHubProjects } from '../hooks/useGitHubProjects'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
@@ -70,8 +70,38 @@ function Cover({ code, index, highlights, large }) {
   )
 }
 
+/** Captura real del proyecto dentro de un marco tipo ventana. */
+function Shot({ src, alt, index }) {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-deep/10 bg-deep dark:border-cream/10 dark:bg-[#0E2A47]">
+      <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/60">
+        <span>/{String(index).padStart(2, '0')}</span>
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-cream/25" />
+          <span className="h-2 w-2 rounded-full bg-cream/25" />
+          <span className="h-2 w-2 rounded-full bg-cream/50" />
+        </span>
+      </div>
+      <div className="overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+          className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </div>
+    </figure>
+  )
+}
+
 function FeaturedCard({ project, index, lang, t, large }) {
   const highlights = pick(project.highlights, lang) || []
+  const image = pick(project.image, lang)
+  const title = pick(project.title, lang)
+  const shotAlt = `${t('projects.screenshot')}: ${title}`
   return (
     <TiltCard max={large ? 3 : 5} className="rounded-2xl">
       <article
@@ -82,6 +112,8 @@ function FeaturedCard({ project, index, lang, t, large }) {
       >
         {project.diagram ? (
           <ArchitectureDiagram index={index} />
+        ) : image ? (
+          <Shot src={image} alt={shotAlt} index={index} />
         ) : (
           <Cover code={project.code} index={index} highlights={highlights} large={large} />
         )}
@@ -89,8 +121,13 @@ function FeaturedCard({ project, index, lang, t, large }) {
         <div className={'flex flex-1 flex-col px-2 pb-3 ' + (large ? 'md:py-4 md:pr-4' : '')}>
           <span className="eyebrow">{pick(project.kicker, lang)}</span>
           <h3 className="mt-2 text-2xl font-bold tracking-tight text-deep md:text-3xl dark:text-cream">
-            {pick(project.title, lang)}
+            {title}
           </h3>
+          {image && highlights.length > 0 && (
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-deep/55 dark:text-cream/50">
+              {highlights.join(' · ')}
+            </p>
+          )}
 
           <div className="mt-4 rounded-xl border-l-2 border-deep/30 bg-deep/[0.03] px-4 py-3 dark:border-taupe/40 dark:bg-cream/[0.03]">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-deep/50 dark:text-cream/45">
@@ -109,12 +146,28 @@ function FeaturedCard({ project, index, lang, t, large }) {
             ))}
           </ul>
 
+          {project.diagram && image && (
+            <div className="mt-6">
+              <Shot src={image} alt={shotAlt} index={index} />
+            </div>
+          )}
+
           <div className="mt-auto flex flex-wrap gap-3 pt-6">
-            <a href={project.html_url} target="_blank" rel="noreferrer" className="btn-primary group/btn !min-h-[42px]">
-              <FiGithub />
-              {t('projects.viewCode')}
-              <FiArrowUpRight className="transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-            </a>
+            {project.html_url ? (
+              <a href={project.html_url} target="_blank" rel="noreferrer" className="btn-primary group/btn !min-h-[42px]">
+                <FiGithub />
+                {t('projects.viewCode')}
+                <FiArrowUpRight className="transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+              </a>
+            ) : (
+              <span className="chip">{t('projects.privateRepo')}</span>
+            )}
+            {project.download && (
+              <a href={project.download} target="_blank" rel="noreferrer" className="btn-ghost !min-h-[42px]">
+                <FiDownload />
+                {t('projects.download')}
+              </a>
+            )}
             {project.homepage && (
               <a href={project.homepage} target="_blank" rel="noreferrer" className="btn-ghost !min-h-[42px]">
                 <FiExternalLink />
@@ -148,7 +201,9 @@ function RepoCard({ repo, lang, t }) {
       className="surface group flex h-full flex-col p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-deep/25 hover:shadow-[0_20px_40px_-24px_rgba(18,52,88,0.35)] active:scale-[0.99] dark:hover:border-cream/25"
     >
       <div className="flex items-start justify-between gap-3">
-        <h4 className="text-base font-semibold tracking-tight text-deep dark:text-cream">{formatRepoTitle(repo.name)}</h4>
+        <h4 className="text-base font-semibold tracking-tight text-deep dark:text-cream">
+          {pick(override?.title, lang) || formatRepoTitle(repo.name)}
+        </h4>
         <FiArrowUpRight
           className="mt-1 shrink-0 text-deep/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-deep dark:text-cream/40 dark:group-hover:text-cream"
           aria-hidden="true"
@@ -189,13 +244,23 @@ export default function ProjectsSection() {
     forceIncludeNames: forcedRepoNames,
   })
 
+  // Repos priorizados primero; el resto conserva el orden por fecha
+  const ordered = useMemo(() => {
+    const priority = repoPriority.map((n) => n.toLowerCase())
+    const rank = (r) => {
+      const i = priority.indexOf(String(r.name || '').toLowerCase())
+      return i === -1 ? priority.length : i
+    }
+    return [...repos].sort((a, b) => rank(a) - rank(b))
+  }, [repos])
+
   const [first, ...rest] = featuredProjects
 
   return (
     <section id="projects" className="py-16 md:py-32">
       <div className="container-x">
         <SectionHeading
-          index="01"
+          index="02"
           eyebrow={t('projects.eyebrow')}
           title={t('projects.title')}
           subtitle={t('projects.subtitle')}
@@ -205,7 +270,7 @@ export default function ProjectsSection() {
           <Reveal>
             <FeaturedCard project={first} index={1} lang={lang} t={t} large />
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-3">
             {rest.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.1} className="h-full">
                 <FeaturedCard project={p} index={i + 2} lang={lang} t={t} />
@@ -248,9 +313,9 @@ export default function ProjectsSection() {
           <p className="text-sm text-deep/60 dark:text-cream/55">{t('projects.empty')}</p>
         )}
 
-        {!loading && repos.length > 0 && (
+        {!loading && ordered.length > 0 && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {repos.slice(0, 6).map((repo, i) => (
+            {ordered.slice(0, 6).map((repo, i) => (
               <Reveal key={repo.id} delay={(i % 3) * 0.08} className={'h-full' + (i >= 3 ? ' hidden sm:block' : '')}>
                 <RepoCard repo={repo} lang={lang} t={t} />
               </Reveal>

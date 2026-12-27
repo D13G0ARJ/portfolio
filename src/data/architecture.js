@@ -6,16 +6,16 @@ export const archNodes = [
     title: 'Browser',
     sub: { es: 'Usuarios por sucursal', en: 'Branch users' },
     detail: {
-      es: 'Operadores de cada sucursal trabajan sobre interfaces reactivas en Livewire, sin recargar la página.',
-      en: 'Operators at each branch work on reactive Livewire screens with no full page reloads.',
+      es: 'Operadores de cada sucursal trabajan desde el navegador, en la oficina o en el móvil del pasillo, con Blade y Alpine.js.',
+      en: 'Operators at each branch work from the browser, at a desk or on a phone in the aisle, with Blade and Alpine.js.',
     },
   },
   {
     id: 'laravel',
     x: 128, y: 168, w: 142, h: 60,
     core: true,
-    title: 'Laravel 11',
-    sub: { es: 'Livewire 3 · RBAC', en: 'Livewire 3 · RBAC' },
+    title: 'Laravel 13',
+    sub: { es: 'API REST · RBAC', en: 'REST API · RBAC' },
     detail: {
       es: 'Núcleo transaccional: valida permisos granulares (Spatie), registra cada movimiento de inventario dentro de una transacción atómica y delega lo pesado a colas.',
       en: 'Transactional core: checks granular permissions (Spatie), records every inventory movement inside an atomic transaction and hands heavy work to queues.',

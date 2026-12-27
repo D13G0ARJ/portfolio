@@ -21,16 +21,16 @@ export const featuredProjects = [
       en: 'Track inventory across several branches with full traceability, without blocking operations during bulk loads.',
     },
     description: {
-      es: 'Core transaccional en Laravel 11 con movimientos de inventario atómicos y RBAC granular (Spatie). Importaciones masivas y reportes PDF en segundo plano con colas sobre Redis, y base para un microservicio Flask de predicción de demanda. Todo containerizado con Docker.',
-      en: 'Laravel 11 transactional core with atomic inventory movements and granular RBAC (Spatie). Bulk imports and PDF reports run in the background on Redis queues, with a foundation for a Flask demand-forecasting microservice. Fully containerized with Docker.',
+      es: 'Core transaccional en Laravel 13 con movimientos de inventario atómicos, RBAC granular (Spatie) y una base de datos por empresa. API REST, webhooks firmados y planes con Stripe; correos y PDF en segundo plano con colas, y un microservicio Flask de predicción de demanda. Todo containerizado con Docker.',
+      en: 'Laravel 13 transactional core with atomic inventory movements, granular RBAC (Spatie) and one database per company. REST API, signed webhooks and Stripe plans; emails and PDFs run in the background on queues, plus a Flask demand-forecasting microservice. Fully containerized with Docker.',
     },
     highlights: {
-      es: ['Transacciones atómicas', 'Colas + Redis', 'RBAC granular'],
-      en: ['Atomic transactions', 'Queues + Redis', 'Granular RBAC'],
+      es: ['Transacciones atómicas', 'API + webhooks', 'RBAC granular'],
+      en: ['Atomic transactions', 'API + webhooks', 'Granular RBAC'],
     },
-    html_url: null, // repo privado: no se enlaza
+    html_url: 'https://github.com/D13G0ARJ/nexus-wms',
     homepage: null,
-    topics: ['Laravel 11', 'Livewire 3', 'MySQL 8', 'Redis', 'Docker', 'Flask'],
+    topics: ['Laravel 13', 'Alpine.js', 'MySQL 8', 'Redis', 'Docker', 'Flask'],
   },
   {
     id: 'doclibre',
